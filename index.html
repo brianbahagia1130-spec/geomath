@@ -4,87 +4,408 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GeoMath Calculator</title>
+    <meta name="description" content="GeoMath membantu memahami dan menghitung geometri dengan langkah penyelesaian.">
+
+    <title>GeoMath — Geometry Made Simple</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-    <header class="navbar">
-        <a href="#" class="logo">Geo<span>Math.</span></a>
-        <nav>
-            <a href="#calculator">Calculator</a>
-            <a href="#about">About</a>
+    <!-- HEADER -->
+    <header class="site-header">
+        <a class="brand" href="#home" aria-label="GeoMath home">
+            Geo<span>Math</span><b>.</b>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Navigasi utama">
+            <a class="nav-link active" href="#home">Home</a>
+            <a class="nav-link" href="#calculator">Calculator</a>
+            <a class="nav-link" href="#formula-guide">Formula Guide</a>
+            <a class="nav-link" href="#about">About</a>
         </nav>
+
+        <span class="version-pill">v1.1.0</span>
     </header>
 
+
     <main>
-        <section class="hero">
-            <p class="eyebrow">GEOMETRY CALCULATOR</p>
-            <h1>Calculate Geometry<br>the <span>Easy Way.</span></h1>
-            <p>
-                Calculate geometric measurements with formulas
-                and step-by-step solutions.
-            </p>
+
+        <!-- HOME / HERO -->
+        <section class="hero page-width" id="home">
+
+            <div class="hero-copy">
+                <p class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    YOUR FRIENDLY GEOMETRY TOOL
+                </p>
+
+                <h1>
+                    Geometry made
+                    <span>simple!</span>
+                </h1>
+
+                <p class="hero-description">
+                    Belajar geometri, temukan rumus, dan selesaikan soal
+                    langkah demi langkah. Semuanya dalam satu tempat.
+                </p>
+
+                <a class="button button-primary" href="#calculator">
+                    Mulai menghitung <span aria-hidden="true">→</span>
+                </a>
+            </div>
+
+
+            <div class="hero-art" aria-label="Ilustrasi bangun geometri">
+                <div class="art-note note-one">A = s × s</div>
+
+                <div class="art-square"></div>
+                <div class="art-circle"></div>
+                <div class="art-triangle"></div>
+
+                <div class="art-note note-two">π × r²</div>
+
+                <span class="art-spark spark-one">✦</span>
+                <span class="art-spark spark-two">✳</span>
+            </div>
+
         </section>
 
-        <section class="calculator-section" id="calculator">
-            <div class="calculator-card">
-                <div class="section-heading">
-                    <h2>Geometry Calculator</h2>
-                    <p>Choose a shape and what you want to calculate.</p>
+
+        <!-- CALCULATOR -->
+        <section class="calculator-section page-width" id="calculator">
+
+            <div class="section-title">
+                <p class="eyebrow">LET'S FIGURE IT OUT</p>
+
+                <h2>Geometry Calculator</h2>
+
+                <p>
+                    Pilih bangun geometri untuk mulai menghitung.
+                </p>
+            </div>
+
+
+            <div class="workspace">
+
+                <!-- SHAPE SELECTION -->
+                <div class="shape-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Choose a shape</h3>
+                            <p>Bangun apa yang ingin kamu hitung?</p>
+                        </div>
+
+                        <span class="step-number">01</span>
+                    </div>
+
+
+                    <!-- SEARCH BOX -->
+                    <label class="search-box" for="shapeSearch">
+                        <span aria-hidden="true">⌕</span>
+
+                        <input
+                            id="shapeSearch"
+                            type="search"
+                            placeholder="Cari bangun, mis. persegi, kubus..."
+                            autocomplete="off"
+                        >
+
+                        <kbd>/</kbd>
+                    </label>
+
+
+                    <!-- CATEGORY -->
+                    <div class="category-tabs" role="tablist" aria-label="Kategori bangun">
+
+                        <button
+                            class="category-tab active"
+                            type="button"
+                            data-category="2d"
+                            role="tab"
+                            aria-selected="true"
+                        >
+                            2D Shapes
+                        </button>
+
+                        <button
+                            class="category-tab"
+                            type="button"
+                            data-category="3d"
+                            role="tab"
+                            aria-selected="false"
+                        >
+                            3D Shapes
+                        </button>
+
+                    </div>
+
+
+                    <!-- SHAPE CARDS -->
+                    <div
+                        id="shapeGrid"
+                        class="shape-grid"
+                        aria-live="polite"
+                    ></div>
+
+                    <p id="shapeEmpty" class="empty-state hidden">
+                        Bangun tidak ditemukan. Coba kata kunci lain.
+                    </p>
+
                 </div>
 
-                <form id="calculatorForm">
 
-                    <div class="form-group">
-                        <label for="shape">Choose Shape</label>
-                        <select id="shape">
-                            <option value="persegi">Persegi</option>
-                            <option value="persegi-panjang">
-                                Persegi Panjang
-                            </option>
-                        </select>
+                <!-- CALCULATOR WORKSPACE -->
+                <div class="calculator-panel" id="calculatorPanel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3 id="selectedShapeTitle">
+                                Pilih bangun terlebih dahulu
+                            </h3>
+
+                            <p id="selectedShapeSubtitle">
+                                Hasil perhitungan akan muncul di sini.
+                            </p>
+                        </div>
+
+                        <span class="step-number">02</span>
                     </div>
 
-                    <div class="form-group">
-                        <label for="target">What do you want to find?</label>
-                        <select id="target"></select>
+
+                    <!-- PLACEHOLDER -->
+                    <div id="calculatorPlaceholder" class="calculator-placeholder">
+
+                        <div class="placeholder-icon">▱</div>
+
+                        <h4>Your workspace is ready!</h4>
+
+                        <p>
+                            Pilih salah satu kartu bangun di sebelah kiri
+                            untuk membuka kalkulator.
+                        </p>
+
                     </div>
 
-                    <div id="inputFields"></div>
 
-                    <button type="submit" class="calculate-btn">
-                        Calculate
-                    </button>
+                    <!-- CALCULATOR TOOLS -->
+                    <div id="calculatorTools" class="hidden">
 
-                </form>
 
-                <div id="result" class="result hidden" aria-live="polite">
-                    <h3>Calculation Result</h3>
-                    <div id="resultValue" class="result-value"></div>
+                        <!-- MODEL SWITCH -->
+                        <div class="mode-switch" role="tablist" aria-label="Mode kalkulasi">
 
-                    <div class="steps">
-                        <h4>Solution Steps</h4>
-                        <ol id="stepsList"></ol>
+                            <button
+                                type="button"
+                                class="mode-button active"
+                                data-mode="a"
+                                role="tab"
+                                aria-selected="true"
+                            >
+                                <b>A</b>
+
+                                <span>
+                                    Target Mode
+                                    <small>Pilih yang ingin dicari</small>
+                                </span>
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="mode-button"
+                                data-mode="b"
+                                role="tab"
+                                aria-selected="false"
+                            >
+                                <b>B</b>
+
+                                <span>
+                                    Smart Mode
+                                    <small>Masukkan data yang diketahui</small>
+                                </span>
+                            </button>
+
+                        </div>
+
+
+                        <!-- MODEL A FORM -->
+                        <form id="modelAForm" class="calc-form">
+
+                            <div class="form-group">
+                                <label for="targetSelect">
+                                    Apa yang ingin kamu cari?
+                                </label>
+
+                                <select id="targetSelect" required></select>
+                            </div>
+
+                            <div id="modelAInputs" class="input-grid"></div>
+
+                            <button
+                                class="button button-primary button-full"
+                                type="submit"
+                            >
+                                Hitung sekarang <span>→</span>
+                            </button>
+
+                        </form>
+
+
+                        <!-- MODEL B FORM -->
+                        <form id="modelBForm" class="calc-form hidden">
+
+                            <p class="form-intro">
+                                Isi nilai yang sudah kamu ketahui.
+                                Kosongkan bagian yang belum diketahui.
+                            </p>
+
+                            <div id="modelBInputs" class="input-grid"></div>
+
+                            <button
+                                class="button button-primary button-full"
+                                type="submit"
+                            >
+                                Temukan hasil <span>→</span>
+                            </button>
+
+                        </form>
+
                     </div>
+
+
+                    <!-- RESULT -->
+                    <div
+                        id="resultArea"
+                        class="result-area hidden"
+                        aria-live="polite"
+                    ></div>
+
+
+                    <!-- ERROR -->
+                    <p
+                        id="formError"
+                        class="form-error hidden"
+                        role="alert"
+                    ></p>
+
                 </div>
 
             </div>
+
         </section>
 
-        <section class="about" id="about">
-            <h2>About GeoMath</h2>
-            <p>
-                GeoMath is a geometry calculator designed to help
-                students calculate and understand geometric problems.
-            </p>
+
+        <!-- FORMULA GUIDE -->
+        <section class="formula-section page-width" id="formula-guide">
+
+            <div class="section-title">
+                <p class="eyebrow">LEARN THE WHY</p>
+
+                <h2>Formula Guide</h2>
+
+                <p>
+                    Kenali rumus dasar yang digunakan dalam perhitungan.
+                </p>
+            </div>
+
+
+            <div class="formula-cards">
+
+                <article class="formula-card">
+                    <span class="formula-shape square-symbol"></span>
+
+                    <div>
+                        <h3>Persegi</h3>
+                        <p>Luas = sisi × sisi</p>
+                        <p>Keliling = 4 × sisi</p>
+                    </div>
+                </article>
+
+
+                <article class="formula-card">
+                    <span class="formula-shape rectangle-symbol"></span>
+
+                    <div>
+                        <h3>Persegi Panjang</h3>
+                        <p>Luas = panjang × lebar</p>
+                        <p>Keliling = 2 × (p + l)</p>
+                    </div>
+                </article>
+
+            </div>
+
         </section>
+
+
+        <!-- ABOUT -->
+        <section class="about-section page-width" id="about">
+
+            <div>
+                <p class="eyebrow">ABOUT THE PROJECT</p>
+
+                <h2>Math should feel approachable.</h2>
+            </div>
+
+            <p>
+                GeoMath adalah kalkulator geometri yang membantu pengguna
+                memahami proses perhitungan, bukan hanya mendapatkan
+                angka akhir.
+            </p>
+
+        </section>
+
     </main>
 
-    <footer>
-        <p>GeoMath Calculator &copy; 2026</p>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <a class="brand" href="#home">
+            Geo<span>Math</span><b>.</b>
+        </a>
+
+        <p>Made for curious minds · © 2026 GeoMath</p>
+
     </footer>
 
+
+    <!-- MOBILE NAVIGATION -->
+    <nav class="mobile-nav" aria-label="Navigasi mobile">
+
+        <a class="active" href="#home">
+            <span>⌂</span>
+            Home
+        </a>
+
+        <a href="#calculator">
+            <span>▦</span>
+            Calculate
+        </a>
+
+        <a href="#formula-guide">
+            <span>∑</span>
+            Formula
+        </a>
+
+        <a href="#about">
+            <span>ⓘ</span>
+            About
+        </a>
+
+    </nav>
+
+
+    <!-- JAVASCRIPT -->
     <script type="module" src="js/main.js"></script>
+
 </body>
 </html>

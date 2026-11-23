@@ -1,93 +1,181 @@
 
 export const squareTargets = [
-    { value: "luas", label: "Luas" },
-    { value: "keliling", label: "Keliling" },
-    { value: "sisi-luas", label: "Panjang sisi (dari luas)" },
-    { value: "sisi-keliling", label: "Panjang sisi (dari keliling)" },
-    { value: "sisi-diagonal", label: "Panjang sisi (dari diagonal)" },
-    { value: "diagonal", label: "Diagonal" }
+    {
+        id: "luas",
+        label: "Luas",
+        description: "Menghitung luas persegi",
+        inputs: ["sisi"],
+        unit: "cm²"
+    },
+    {
+        id: "keliling",
+        label: "Keliling",
+        description: "Menghitung keliling persegi",
+        inputs: ["sisi"],
+        unit: "cm"
+    },
+    {
+        id: "sisi-luas",
+        label: "Sisi dari luas",
+        description: "Mencari panjang sisi berdasarkan luas",
+        inputs: ["luas"],
+        unit: "cm"
+    },
+    {
+        id: "sisi-keliling",
+        label: "Sisi dari keliling",
+        description: "Mencari panjang sisi berdasarkan keliling",
+        inputs: ["keliling"],
+        unit: "cm"
+    },
+    {
+        id: "sisi-diagonal",
+        label: "Sisi dari diagonal",
+        description: "Mencari sisi berdasarkan diagonal",
+        inputs: ["diagonal"],
+        unit: "cm"
+    },
+    {
+        id: "diagonal",
+        label: "Diagonal",
+        description: "Menghitung diagonal persegi",
+        inputs: ["sisi"],
+        unit: "cm"
+    }
 ];
 
-export const squareInputs = {
-    luas: ["sisi"],
-    keliling: ["sisi"],
-    "sisi-luas": ["luas"],
-    "sisi-keliling": ["keliling"],
-    "sisi-diagonal": ["diagonal"],
-    diagonal: ["sisi"]
-};
 
-export function calculateSquare(target, v) {
+export const squareInputs = [
+    {
+        id: "sisi",
+        label: "Panjang sisi",
+        placeholder: "Masukkan panjang sisi",
+        unit: "cm"
+    },
+    {
+        id: "luas",
+        label: "Luas",
+        placeholder: "Masukkan luas",
+        unit: "cm²"
+    },
+    {
+        id: "keliling",
+        label: "Keliling",
+        placeholder: "Masukkan keliling",
+        unit: "cm"
+    },
+    {
+        id: "diagonal",
+        label: "Diagonal",
+        placeholder: "Masukkan diagonal",
+        unit: "cm"
+    }
+];
+
+
+export function calculateSquare(target, values) {
+    const { sisi, luas, keliling, diagonal } = values;
+
     let value;
+    let formula;
     let steps = [];
 
     switch (target) {
+
         case "luas":
-            value = v.sisi ** 2;
+            value = sisi ** 2;
+            formula = "L = s × s";
+
             steps = [
-                "Rumus: L = s × s",
-                `L = ${v.sisi} × ${v.sisi}`,
+                "Rumus luas persegi adalah L = s × s.",
+                `L = ${sisi} × ${sisi}`,
                 `L = ${value}`
             ];
             break;
 
+
         case "keliling":
-            value = 4 * v.sisi;
+            value = 4 * sisi;
+            formula = "K = 4 × s";
+
             steps = [
-                "Rumus: K = 4 × s",
-                `K = 4 × ${v.sisi}`,
+                "Rumus keliling persegi adalah K = 4 × s.",
+                `K = 4 × ${sisi}`,
                 `K = ${value}`
             ];
             break;
 
+
         case "sisi-luas":
-            value = Math.sqrt(v.luas);
+            value = Math.sqrt(luas);
+            formula = "s = √L";
+
             steps = [
-                "Rumus: s = √L",
-                `s = √${v.luas}`,
+                "Rumus luas persegi adalah L = s².",
+                "Untuk mencari sisi, gunakan s = √L.",
+                `s = √${luas}`,
                 `s = ${value}`
             ];
             break;
+
 
         case "sisi-keliling":
-            value = v.keliling / 4;
+            value = keliling / 4;
+            formula = "s = K ÷ 4";
+
             steps = [
-                "Rumus: s = K ÷ 4",
-                `s = ${v.keliling} ÷ 4`,
+                "Rumus keliling persegi adalah K = 4 × s.",
+                "Untuk mencari sisi, gunakan s = K ÷ 4.",
+                `s = ${keliling} ÷ 4`,
                 `s = ${value}`
             ];
             break;
 
+
         case "sisi-diagonal":
-            value = v.diagonal / Math.sqrt(2);
+            value = diagonal / Math.sqrt(2);
+            formula = "s = d ÷ √2";
+
             steps = [
-                "Rumus: s = d ÷ √2",
-                `s = ${v.diagonal} ÷ √2`,
-                `s ≈ ${value}`
+                "Rumus diagonal persegi adalah d = s × √2.",
+                "Untuk mencari sisi, gunakan s = d ÷ √2.",
+                `s = ${diagonal} ÷ √2`,
+                `s = ${value}`
             ];
             break;
+
 
         case "diagonal":
-            value = v.sisi * Math.sqrt(2);
+            value = sisi * Math.sqrt(2);
+            formula = "d = s × √2";
+
             steps = [
-                "Rumus: d = s × √2",
-                `d = ${v.sisi} × √2`,
-                `d ≈ ${value}`
+                "Rumus diagonal persegi adalah d = s × √2.",
+                `d = ${sisi} × √2`,
+                `d = ${value}`
             ];
             break;
 
+
         default:
-            throw new Error("Perhitungan tidak ditemukan.");
+            throw new Error("Target perhitungan persegi tidak ditemukan.");
     }
+
+
+    if (!Number.isFinite(value) || value <= 0) {
+        throw new Error("Hasil perhitungan tidak valid.");
+    }
+
+
+    const unit = [
+        "luas"
+    ].includes(target) ? "cm²" : "cm";
+
 
     return {
         value,
-        unit: ["luas", "sisi-luas"].includes(target)
-            ? (target === "luas" ? "cm²" : "cm")
-            : target === "keliling" || target === "sisi-keliling" ||
-              target === "sisi-diagonal" || target === "diagonal"
-                ? "cm"
-                : "cm",
+        unit,
+        formula,
         steps
     };
 }

@@ -1,8 +1,7 @@
-
 {
   "name": "geomath",
-  "version": "1.0.0",
-  "description": "Struktur dasar dengan persegi & persegi panjang",
+  "version": "1.1.0",
+  "description": "Pembaharuan model, penambahan perhitungan model B, dan search box",
   "private": true,
   "type": "module"
 }

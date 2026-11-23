@@ -48,15 +48,15 @@ geomath-calculator/
 
 - [x] Square calculator
 - [x] Rectangle calculator
-- [ ] Geometry visualization
-- [ ] Calculation history
-- [ ] Automatic problem detection (Model B)
+- [x] Geometry visualization
+- [x] New UI/UX model
+- [x] Automatic problem detection (Model B)
 - [ ] Additional 2D shapes
 - [ ] 3D geometry calculator
 
 ## Version
 
-Current Version: 1.0.0
+Current Version: 1.1.0
 
 See CHANGELOG.md for version history.
 

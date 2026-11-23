@@ -19,3 +19,17 @@ The format follows Semantic Versioning.
 - HTML5
 - CSS3
 - Vanilla JavaScript
+
+## [1.1.0] - 2026-11-23
+
+### Added
+- Model UI/UX baru.
+- Perhitungan model B (Auto detect).
+- Search box bangun 2D & 3D.
+- Model B dari persegi.
+- Model B dari persegi panjang.
+
+### Technologies
+- HTML5
+- CSS3
+- Vanilla JavaScript
