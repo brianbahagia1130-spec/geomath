@@ -15,10 +15,13 @@ starting with squares and rectangles.
 
 - Kalkulator persegi
 - Kalkulator persegi panjang
-- Kalkulator Lingkaran
+- Kalkulator lingkaran
+- Kalkulator segitiga berdasarkan sisi (Model A)
+- Kalkulator segitiga berdasarkan sudut (Model A)
 - Penghitungan model A & B
-- Cara penghitungan
+- Cara & panduan penghitungan
 - Input dinamis
+- Validasi input
 
 ## Technologies
 
@@ -51,13 +54,13 @@ geomath-calculator/
 - [x] New UI/UX model
 - [x] Automatic problem detection (Model B)
 - [x] Circle calculator
-- [ ] Triangle calculator
-- [ ] Additional triangle calculator
+- [x] Triangle calculator
+- [x] Additional triangle calculator
 - [ ] 3D geometry calculator
 
 ## Version
 
-Current Version: 1.2.0
+Current Version: 1.3.0
 
 See CHANGELOG.md for version history.
 

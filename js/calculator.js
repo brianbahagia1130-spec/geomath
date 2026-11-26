@@ -1,4 +1,3 @@
-
 import {
     squareTargets,
     squareInputs,
@@ -16,6 +15,12 @@ import {
     circleInputs,
     calculateCircle
 } from "./formulas/lingkaran.js";
+
+import {
+    triangleTypes,
+    getTriangleType,
+    calculateTriangle
+} from "./formulas/segitiga.js";
 
 
 // =========================================
@@ -53,8 +58,9 @@ export const shapes = [
         english: "Triangle",
         category: "2d",
         icon: "△",
-        description: "Memiliki tiga sisi",
-        available: false
+        description: "Bangun datar dengan tiga sisi",
+        available: true,
+        types: triangleTypes
     },
     {
         id: "lingkaran",
@@ -128,7 +134,13 @@ export const inputLabels = {
     jariJari: "Jari-jari",
     luas: "Luas",
     keliling: "Keliling",
-    diagonal: "Diagonal"
+    diagonal: "Diagonal",
+    sisiA: "Sisi A",
+    sisiB: "Sisi B",
+    sisiC: "Sisi C",
+    sisiSama: "Panjang sisi yang sama",
+    alas: "Alas",
+    sisiMiring: "Sisi miring"
 };
 
 
@@ -328,6 +340,131 @@ export function calculateSmart(shapeId, values) {
 
     return results;
 }
+
+
+// =========================================
+// TRIANGLE - GET TYPES
+// =========================================
+
+export function getTriangleTypes(category = "all") {
+    const shape = getShape("segitiga");
+
+    if (!shape) {
+        throw new Error("Data segitiga tidak ditemukan.");
+    }
+
+    return shape.types.filter(type => {
+        return category === "all" || type.category === category;
+    });
+}
+
+
+// =========================================
+// TRIANGLE - GET INPUT REQUIREMENTS
+// =========================================
+
+export function getTriangleInputs(typeId, targetId) {
+    const type = getTriangleType(typeId);
+
+    if (!type) {
+        throw new Error("Jenis segitiga tidak ditemukan.");
+    }
+
+    const target = type.targets.find(item => item.id === targetId);
+
+    if (!target) {
+        throw new Error("Target perhitungan tidak ditemukan.");
+    }
+
+    return target.inputs.map(inputId => {
+        return type.inputs.find(input => input.id === inputId);
+    });
+}
+
+
+// =========================================
+// TRIANGLE - MODEL A
+// =========================================
+
+export function calculateTriangleA(typeId, targetId, values) {
+    const type = getTriangleType(typeId);
+
+    if (!type) {
+        throw new Error("Jenis segitiga tidak ditemukan.");
+    }
+
+    const target = type.targets.find(item => item.id === targetId);
+
+    if (!target) {
+        throw new Error("Target perhitungan tidak ditemukan.");
+    }
+
+    validateValues(values);
+
+    const missing = target.inputs.filter(key => {
+        return values[key] === undefined ||
+            values[key] === null ||
+            values[key] === "";
+    });
+
+    if (missing.length > 0) {
+        throw new Error("Masih ada data yang belum diisi.");
+    }
+
+    const result = calculateTriangle(typeId, targetId, values);
+
+    return {
+        ...result,
+        label: target.label
+    };
+}
+
+
+// =========================================
+// TRIANGLE - MODEL B
+// =========================================
+
+export function calculateTriangleSmart(typeId, values) {
+    const type = getTriangleType(typeId);
+
+    if (!type) {
+        throw new Error("Jenis segitiga tidak ditemukan.");
+    }
+
+    validateValues(values);
+
+    const results = [];
+
+    for (const target of type.targets) {
+        const canCalculate = target.inputs.every(key => {
+            return values[key] !== undefined &&
+                values[key] !== null &&
+                values[key] !== "";
+        });
+
+        if (!canCalculate) continue;
+
+        const result = calculateTriangle(typeId, target.id, values);
+
+        results.push({
+            id: target.id,
+            label: target.label,
+            value: result.value,
+            unit: result.unit,
+            formula: result.formula,
+            steps: result.steps
+        });
+    }
+
+    if (results.length === 0) {
+        throw new Error(
+            "Belum ada variabel yang bisa dihitung. Periksa kembali data yang dimasukkan."
+        );
+    }
+
+    return results;
+}
+
 
 export function searchShapes(keyword, category = "all") {
     const query = keyword

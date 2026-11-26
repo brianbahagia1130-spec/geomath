@@ -44,3 +44,16 @@ The format follows Semantic Versioning.
 - HTML5
 - CSS3
 - Vanilla JavaScript
+
+## [1.3.0] - 2026-11-26
+
+### Added
+- Kalkulator segitiga & jenisnya.
+- Segitiga berdasarkan sisi.
+- Segitiga berdasarkan sudut.
+- Penghitungan segitiga model A (Model B masih error).
+
+### Technologies
+- HTML5
+- CSS3
+- Vanilla JavaScript

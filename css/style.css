@@ -1680,3 +1680,86 @@ select:focus-visible {
     }
 
 }
+
+
+/* =========================================
+   TRIANGLE NAVIGATION
+========================================= */
+
+.triangle-navigation {
+    display: grid;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.triangle-navigation-header h3,
+.triangle-type-section h3 {
+    margin-bottom: 6px;
+}
+
+.triangle-navigation-header p {
+    margin-top: 0;
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+
+.triangle-category-grid,
+.triangle-type-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(180px, 1fr)
+    );
+    gap: 12px;
+}
+
+.triangle-category-card,
+.triangle-type-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    text-align: left;
+    border: 2px solid #dedee8;
+    border-radius: 16px;
+    background: white;
+    color: #252538;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.triangle-category-card strong,
+.triangle-type-card strong {
+    font-size: 1rem;
+}
+
+.triangle-category-card span,
+.triangle-type-card span {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    opacity: 0.7;
+}
+
+.triangle-category-card:hover,
+.triangle-type-card:hover {
+    border-color: #7f5af0;
+    transform: translateY(-2px);
+}
+
+.triangle-category-card.selected,
+.triangle-type-card.selected {
+    border-color: #7f5af0;
+    background: #f3efff;
+}
+
+.triangle-type-section {
+    display: grid;
+    gap: 12px;
+}
+
+@media (max-width: 600px) {
+    .triangle-category-grid,
+    .triangle-type-grid {
+        grid-template-columns: 1fr;
+    }
+}

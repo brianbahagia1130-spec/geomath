@@ -1,13 +1,15 @@
-
 import {
     shapes,
     getShape,
     getInputs,
     calculate,
     calculateSmart,
-    formatNumber
+    formatNumber,
+    getTriangleTypes,
+    getTriangleInputs,
+    calculateTriangleA,
+    calculateTriangleSmart
 } from "./calculator.js";
-
 
 // =========================================
 // DOM ELEMENTS
@@ -38,6 +40,17 @@ const modelBInputs = document.getElementById("modelBInputs");
 const resultArea = document.getElementById("resultArea");
 const formError = document.getElementById("formError");
 
+// =========================================
+// TRIANGLE NAVIGATION ELEMENT
+// =========================================
+
+const triangleNavigation = document.createElement("section");
+
+triangleNavigation.id = "triangleNavigation";
+triangleNavigation.className = "triangle-navigation hidden";
+
+calculatorTools.prepend(triangleNavigation);
+
 
 // =========================================
 // APPLICATION STATE
@@ -46,6 +59,9 @@ const formError = document.getElementById("formError");
 let selectedCategory = "2d";
 let selectedShape = null;
 let selectedMode = "a";
+
+let selectedTriangleCategory = null;
+let selectedTriangleTypeId = null;
 
 
 // =========================================
@@ -193,36 +209,196 @@ function renderShapes() {
 }
 
 
+ // =========================================
+ // TRIANGLE NAVIGATION
+ // =========================================
+
+function renderTriangleNavigation() {
+
+    if (selectedShape !== "segitiga") {
+        triangleNavigation.classList.add("hidden");
+        triangleNavigation.innerHTML = "";
+        return;
+    }
+
+    triangleNavigation.classList.remove("hidden");
+
+    const categories = [
+        {
+            id: "sisi",
+            name: "Berdasarkan Sisi",
+            description: "Dikelompokkan berdasarkan panjang sisi."
+        },
+        {
+            id: "sudut",
+            name: "Berdasarkan Sudut",
+            description: "Dikelompokkan berdasarkan besar sudut."
+        }
+    ];
+
+    triangleNavigation.innerHTML = `
+        <div class="triangle-navigation-header">
+            <h3>Pilih Kategori Segitiga</h3>
+            <p>Pilih cara pengelompokan segitiga terlebih dahulu.</p>
+        </div>
+
+        <div class="triangle-category-grid">
+            ${categories.map(category => `
+                <button
+                    type="button"
+                    class="triangle-category-card ${
+                        selectedTriangleCategory === category.id
+                            ? "selected"
+                            : ""
+                    }"
+                    data-triangle-category="${category.id}"
+                >
+                    <strong>${category.name}</strong>
+                    <span>${category.description}</span>
+                </button>
+            `).join("")}
+        </div>
+
+        ${
+            selectedTriangleCategory
+                ? `
+                    <div class="triangle-type-section">
+                        <h3>Pilih Jenis Segitiga</h3>
+
+                        <div class="triangle-type-grid">
+                            ${getTriangleTypes(selectedTriangleCategory)
+                                .map(type => `
+                                    <button
+                                        type="button"
+                                        class="triangle-type-card ${
+                                            selectedTriangleTypeId === type.id
+                                                ? "selected"
+                                                : ""
+                                        }"
+                                        data-triangle-type="${type.id}"
+                                    >
+                                        <strong>${type.name}</strong>
+                                        <span>${type.description}</span>
+                                    </button>
+                                `).join("")}
+                        </div>
+                    </div>
+                `
+                : ""
+        }
+    `;
+
+    // Category selection
+    triangleNavigation
+        .querySelectorAll("[data-triangle-category]")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                selectedTriangleCategory =
+                    button.dataset.triangleCategory;
+
+                selectedTriangleTypeId = null;
+
+                renderTriangleNavigation();
+
+                modelAForm.classList.add("hidden");
+                modelBForm.classList.add("hidden");
+
+                modeButtons.forEach(button => {
+                    button.hidden = true;
+                });
+
+                clearResult();
+                clearError();
+
+            });
+
+        });
+
+
+    // Type selection
+    triangleNavigation
+        .querySelectorAll("[data-triangle-type]")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                selectedTriangleTypeId =
+                    button.dataset.triangleType;
+
+                renderTriangleNavigation();
+
+                renderTargetOptions();
+                renderModelAInputs();
+                renderModelBInputs();
+
+                modeButtons.forEach(button => {
+                    button.hidden = false;
+                });
+
+                clearResult();
+                clearError();
+
+                setMode("a");
+
+            });
+
+        });
+
+}
+
+
 // =========================================
 // SELECT SHAPE
 // =========================================
 
+
 function selectShape(shapeId) {
+
     const shape = getShape(shapeId);
 
     if (!shape || !shape.available) return;
 
     selectedShape = shapeId;
 
+    selectedTriangleCategory = null;
+    selectedTriangleTypeId = null;
+
     selectedShapeTitle.textContent = shape.name;
-
     selectedShapeSubtitle.textContent = shape.description;
-
 
     calculatorPlaceholder.classList.add("hidden");
     calculatorTools.classList.remove("hidden");
 
-
     renderShapes();
-    renderTargetOptions();
-    renderModelAInputs();
-    renderModelBInputs();
+    renderTriangleNavigation();
+
+    if (shapeId === "segitiga") {
+
+        modelAForm.classList.add("hidden");
+        modelBForm.classList.add("hidden");
+
+        modeButtons.forEach(button => {
+            button.hidden = true;
+        });
+
+    } else {
+
+        modeButtons.forEach(button => {
+            button.hidden = false;
+        });
+
+        renderTargetOptions();
+        renderModelAInputs();
+        renderModelBInputs();
+
+    }
 
     clearResult();
     clearError();
 
     setMode("a");
-
 
     if (window.innerWidth <= 900) {
         document.getElementById("calculatorPanel").scrollIntoView({
@@ -231,6 +407,7 @@ function selectShape(shapeId) {
         });
     }
 }
+
 
 
 // =========================================
@@ -305,11 +482,30 @@ document.addEventListener("keydown", event => {
 // =========================================
 
 function renderTargetOptions() {
+
     const shape = getShape(selectedShape);
 
     targetSelect.innerHTML = "";
 
-    shape.targets.forEach(target => {
+    let targets;
+
+    if (selectedShape === "segitiga") {
+
+        const type = getTriangleTypes().find(item => {
+            return item.id === selectedTriangleTypeId;
+        });
+
+        if (!type) return;
+
+        targets = type.targets;
+
+    } else {
+
+        targets = shape.targets;
+
+    }
+
+    targets.forEach(target => {
 
         const option = document.createElement("option");
 
@@ -317,7 +513,9 @@ function renderTargetOptions() {
         option.textContent = target.label;
 
         targetSelect.appendChild(option);
+
     });
+
 }
 
 
@@ -379,14 +577,32 @@ function renderModelAInputs() {
 
     if (!selectedShape) return;
 
-    const requiredInputs = getInputs(
-        selectedShape,
-        targetSelect.value
-    );
+    if (
+        selectedShape === "segitiga" &&
+        !selectedTriangleTypeId
+    ) {
+        return;
+    }
 
+    let requiredInputs;
+
+    if (selectedShape === "segitiga") {
+
+        requiredInputs = getTriangleInputs(
+            selectedTriangleTypeId,
+            targetSelect.value
+        );
+
+    } else {
+
+        requiredInputs = getInputs(
+            selectedShape,
+            targetSelect.value
+        );
+
+    }
 
     modelAInputs.innerHTML = "";
-
 
     requiredInputs.forEach(input => {
 
@@ -399,16 +615,6 @@ function renderModelAInputs() {
 }
 
 
-targetSelect.addEventListener("change", () => {
-
-    renderModelAInputs();
-
-    clearError();
-    clearResult();
-
-});
-
-
 // =========================================
 // MODEL B INPUTS
 // =========================================
@@ -417,12 +623,34 @@ function renderModelBInputs() {
 
     if (!selectedShape) return;
 
+    if (
+        selectedShape === "segitiga" &&
+        !selectedTriangleTypeId
+    ) {
+        return;
+    }
+
     const shape = getShape(selectedShape);
+
+    let inputs;
+
+    if (selectedShape === "segitiga") {
+
+        const type = getTriangleTypes().find(item => {
+            return item.id === selectedTriangleTypeId;
+        });
+
+        inputs = type.inputs;
+
+    } else {
+
+        inputs = shape.inputs;
+
+    }
 
     modelBInputs.innerHTML = "";
 
-
-    shape.inputs.forEach(input => {
+    inputs.forEach(input => {
 
         modelBInputs.appendChild(
             createInputField(input, true)
@@ -573,16 +801,36 @@ modelAForm.addEventListener("submit", event => {
 
         const values = getFormattedInputValues(modelAInputs);
 
-        const result = calculate(
-            selectedShape,
-            targetSelect.value,
-            values
-        );
+        let result;
+        let shapeName;
 
+        if (selectedShape === "segitiga") {
 
-        const shape = getShape(selectedShape);
+            result = calculateTriangleA(
+                selectedTriangleTypeId,
+                targetSelect.value,
+                values
+            );
 
-        renderResult(result, shape.name);
+            const type = getTriangleTypes().find(item => {
+                return item.id === selectedTriangleTypeId;
+            });
+
+            shapeName = type.name;
+
+            } else {
+
+                result = calculate(
+                    selectedShape,
+                    targetSelect.value,
+                    values
+                );
+
+                shapeName = getShape(selectedShape).name;
+
+            }
+
+            renderResult(result, shapeName);
 
     } catch (error) {
 
@@ -747,17 +995,34 @@ modelBForm.addEventListener("submit", event => {
             );
         }
 
+        let results;
+        let shapeName;
 
-        const results = calculateSmart(
-            selectedShape,
-            values
-        );
+        if (selectedShape === "segitiga") {
 
+            results = calculateTriangleSmart(
+                selectedTriangleTypeId,
+                values
+            );
 
-        const shape = getShape(selectedShape);
+            const type = getTriangleTypes().find(item => {
+                return item.id === selectedTriangleTypeId;
+            });
 
-        renderSmartResults(results, shape.name);
+            shapeName = type.name;
 
+        } else {
+
+            results = calculateSmart(
+                selectedShape,
+                values
+            );
+
+            shapeName = getShape(selectedShape).name;
+
+        }
+
+        renderSmartResults(results, shapeName);
     } catch (error) {
 
         showError(error.message);
