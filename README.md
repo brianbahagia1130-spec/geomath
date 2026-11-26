@@ -15,10 +15,9 @@ starting with squares and rectangles.
 
 - Kalkulator persegi
 - Kalkulator persegi panjang
-- Penghitungan model A
+- Kalkulator Lingkaran
+- Penghitungan model A & B
 - Cara penghitungan
-- Kalkulasi sisi
-- Kalkulasi Diagonal
 - Input dinamis
 
 ## Technologies
@@ -51,12 +50,14 @@ geomath-calculator/
 - [x] Geometry visualization
 - [x] New UI/UX model
 - [x] Automatic problem detection (Model B)
-- [ ] Additional 2D shapes
+- [x] Circle calculator
+- [ ] Triangle calculator
+- [ ] Additional triangle calculator
 - [ ] 3D geometry calculator
 
 ## Version
 
-Current Version: 1.1.0
+Current Version: 1.2.0
 
 See CHANGELOG.md for version history.
 

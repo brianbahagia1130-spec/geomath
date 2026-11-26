@@ -11,6 +11,12 @@ import {
     calculateRectangle
 } from "./formulas/persegi-panjang.js";
 
+import {
+    circleTargets,
+    circleInputs,
+    calculateCircle
+} from "./formulas/lingkaran.js";
+
 
 // =========================================
 // SHAPE DATABASE
@@ -56,8 +62,11 @@ export const shapes = [
         english: "Circle",
         category: "2d",
         icon: "◯",
-        description: "Bangun berbentuk bulat",
-        available: false
+        description: "Bangun datar berbentuk bulat",
+        available: true,
+        inputs: circleInputs,
+        targets: circleTargets,
+        calculate: calculateCircle
     },
     {
         id: "kubus",
@@ -116,10 +125,13 @@ export const inputLabels = {
     panjang: "Panjang",
     lebar: "Lebar",
     tinggi: "Tinggi",
+    jariJari: "Jari-jari",
     luas: "Luas",
     keliling: "Keliling",
     diagonal: "Diagonal"
 };
+
+
 
 
 // =========================================
@@ -240,6 +252,12 @@ export function calculateSmart(shapeId, values) {
 
     const results = [];
 
+    const resultKeys = {
+    "jariJari-diameter": "jariJari",
+    "jariJari-keliling": "jariJari",
+    "jariJari-luas": "jariJari"
+};
+
     // Cek apakah data yang sudah diketahui konsisten.
     for (const target of shape.targets) {
 
@@ -271,8 +289,10 @@ export function calculateSmart(shapeId, values) {
     // Cari semua variabel yang dapat dihitung.
     for (const target of shape.targets) {
 
+        const resultKey = resultKeys[target.id] || target.id;
+
         // Tidak perlu menghitung ulang data yang sudah diketahui.
-        if (known[target.id] !== undefined) continue;
+        if (known[resultKey] !== undefined) continue;
 
         const canCalculate = target.inputs.every(key => {
             return known[key] !== undefined;
@@ -282,9 +302,10 @@ export function calculateSmart(shapeId, values) {
 
         try {
             const result = shape.calculate(target.id, known);
+            known[resultKey] = result.value;
 
             results.push({
-                id: target.id,
+                id: resultKey,
                 label: target.label,
                 value: result.value,
                 unit: result.unit,
@@ -334,3 +355,4 @@ export function searchShapes(keyword, category = "all") {
         return matchesCategory && matchesSearch;
     });
 }
+

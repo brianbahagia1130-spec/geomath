@@ -33,3 +33,14 @@ The format follows Semantic Versioning.
 - HTML5
 - CSS3
 - Vanilla JavaScript
+
+## [1.2.0] - 2026-11-26
+
+### Added
+- Kalkulator lingkaran (Model A & B).
+- Perubahan & penambahan rancangan website.
+
+### Technologies
+- HTML5
+- CSS3
+- Vanilla JavaScript
