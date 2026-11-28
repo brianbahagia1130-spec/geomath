@@ -67,3 +67,14 @@ The format follows Semantic Versioning.
 - HTML5
 - CSS3
 - Vanilla JavaScript
+
+## [1.3.2] - 2026-11-28
+
+### Added
+- Penambahan file favicon.ico sebagai icon web
+- Sedikit ralat untuk credit
+
+### Technologies
+- HTML5
+- CSS3
+- Vanilla JavaScript
