@@ -19,7 +19,8 @@ import {
 import {
     triangleTypes,
     getTriangleType,
-    calculateTriangle
+    calculateTriangle,
+    solveTriangleSmart
 } from "./formulas/segitiga.js";
 
 
@@ -433,36 +434,7 @@ export function calculateTriangleSmart(typeId, values) {
 
     validateValues(values);
 
-    const results = [];
-
-    for (const target of type.targets) {
-        const canCalculate = target.inputs.every(key => {
-            return values[key] !== undefined &&
-                values[key] !== null &&
-                values[key] !== "";
-        });
-
-        if (!canCalculate) continue;
-
-        const result = calculateTriangle(typeId, target.id, values);
-
-        results.push({
-            id: target.id,
-            label: target.label,
-            value: result.value,
-            unit: result.unit,
-            formula: result.formula,
-            steps: result.steps
-        });
-    }
-
-    if (results.length === 0) {
-        throw new Error(
-            "Belum ada variabel yang bisa dihitung. Periksa kembali data yang dimasukkan."
-        );
-    }
-
-    return results;
+    return solveTriangleSmart(typeId, values);
 }
 
 

@@ -57,3 +57,13 @@ The format follows Semantic Versioning.
 - HTML5
 - CSS3
 - Vanilla JavaScript
+
+## [1.3.1] - 2026-11-28
+
+### Added
+- Pembetulan penghitungan model B pada segitiga
+
+### Technologies
+- HTML5
+- CSS3
+- Vanilla JavaScript
